@@ -1,6 +1,6 @@
 # Step 04: Auth: Notes
 
-**Live MCP URL:** _(deploy ke baad yahan lagana)_
+**Live MCP URL:** _To be added after deployment._
 
 ## Checklist
 
@@ -17,7 +17,7 @@
 
 ## What I built
 
-_(Claude ke saath likhna)_
+_To be completed._
 
 ## Reflection
 

@@ -1,57 +1,60 @@
-# Maryam ka Plan: CCDV-F Bootcamp (Steps 00 to 06)
+# Bootcamp Plan: CCDV-F Bootcamp Part I (Steps 00 to 06)
 
-**Meri deadline: Jumeraat 11 Dec 2026.** Official deadline: Itwaar 13 Dec, 11:59 PM PKT (2 din buffer).
-Form: https://forms.gle/u1m8F7UjDJxk3J9M6 (ek baar submit, phir edit ho sakta hai). Pull request kabhi nahi.
+**Owner:** Maryam Arooj ([@Maryam-Arooj](https://github.com/Maryam-Arooj))
+**Personal deadline:** Thursday, 11 December 2026
+**Official deadline:** Sunday, 13 December 2026, 11:59 PM PKT (two days of buffer)
+**Submission form:** https://forms.gle/u1m8F7UjDJxk3J9M6 (submit once; the response can be edited until the deadline). No pull requests to the upstream repository.
+**Cloudflare workers.dev subdomain:** `maryam0099`
 
-## Din ba din
+## Schedule
 
-| Din | Kaam | Khatam hone ki nishani |
+| Date | Work | Definition of done |
 | --- | --- | --- |
-| Jumma 4 Dec | Step 00 commit, tag, push. Step 01 shuru | `step-00-done` tag GitHub par |
-| Hafta 5 Dec | Step 01 mukammal + Step 02 | `step-01-done`, `step-02-done` |
-| Itwaar 6 Dec | Step 03 resources aur prompts | `step-03-done` |
-| Peer 7 Dec | Step 04 auth (D1 + Better Auth) | Local sign-in chal raha hai |
-| Mangal 8 Dec | Step 04 deploy, screenshots, **defence video** | `step-04-done` |
-| Budh 9 Dec | Step 05 Neon (normal forms) | `step-05-done` |
-| Jumeraat 10 Dec | Step 06 Hyperdrive, writes, RLS | `step-06-done` |
-| Jumeraat 11 Dec | Aakhri check aur form submit | Form submit ho gaya |
+| Fri 4 Dec | Step 00 committed, tagged and pushed; Step 01 built and deployed | `step-00-done` on GitHub; Step 01 live |
+| Sat 5 Dec | Step 01 client testing and submission items; Step 02 | `step-01-done`, `step-02-done` |
+| Sun 6 Dec | Step 03: resources and prompts | `step-03-done` |
+| Mon 7 Dec | Step 04: authorization (Cloudflare D1 + Better Auth) | Sign-in works locally |
+| Tue 8 Dec | Step 04: deploy, screenshots, project defence video | `step-04-done` |
+| Wed 9 Dec | Step 05: relational databases on Neon (normal forms) | `step-05-done` |
+| Thu 10 Dec | Step 06: Hyperdrive, write tools, row-level security | `step-06-done` |
+| Thu 11 Dec | Final review and form submission | Form submitted |
 
-Agar koi din peeche reh jaye: Step 06 chhor sakte hain. Ek mazboot partial submission bhi select ho sakti hai.
+If the schedule slips, Step 06 is the first step to drop. A strong partial submission can still be selected.
 
-## Har step ka tareeqa (har baar yahi 9 kaam)
+## Workflow for every step
 
-1. **Plan:** Claude step ki README parh kar chhota plan deta hai. Main haan karti hoon.
-2. **Code:** Claude code sirf `step-XX-.../` folder mein likhta hai (Step 02 se pichle step ka code copy karke).
-3. **Install:** main PowerShell mein `npm install` chalati hoon.
-4. **Local test:** `npx wrangler dev`, phir MCP Inspector se tools check karna.
-5. **Samajhna:** Claude har file ko asaan alfaaz mein samjhata hai (judges sawal poochhenge).
-6. **Deploy:** `npx wrangler deploy`. Secrets sirf `wrangler secret put` se.
-7. **Connect:** claude.ai aur ChatGPT mein `/mcp` URL lagana, phir `claude.png` aur `chatgpt.png` screenshots lena.
-8. **NOTES.md:** sab se upar live URL, aakhir mein 3 reflection lines apne alfaaz mein.
-9. **GitHub Desktop:** diff dekhna, commit `step-XX: ...`, tag `step-XX-done`, Push origin.
+1. **Plan:** Claude reads the step README and proposes a short plan; I approve it.
+2. **Build:** Claude writes code only inside the step folder (from Step 02 on, starting from a copy of the previous step).
+3. **Install:** I run `npm install` in PowerShell.
+4. **Test locally:** `npx wrangler dev`, then the MCP Inspector (`npx @modelcontextprotocol/inspector`) and `npm test`.
+5. **Understand:** Claude explains every file in plain language so I can defend the code to the judges.
+6. **Deploy:** `npx wrangler deploy`. Production secrets are set only with `wrangler secret put`.
+7. **Connect:** add the `/mcp` URL in claude.ai and ChatGPT; save `claude.png` and `chatgpt.png` in the step folder.
+8. **Document:** `NOTES.md` starts with the live URL and ends with three reflection lines in my own words.
+9. **Release:** in GitHub Desktop, review the diff, commit `step-XX: ...`, tag `step-XX-done`, push.
 
-## Kaun kya karta hai
+## Responsibilities
 
 | Claude | Maryam |
 | --- | --- |
-| Plan, code, NOTES.md ka dhancha, samjhana | Commands chalana (`npm install`, `wrangler dev/deploy/login/secret`) |
-| Errors ka hal batana | Cloudflare, Neon, claude.ai, ChatGPT mein login aur settings |
-| Kabhi commit ya push nahi | Commit, tag, push GitHub Desktop mein |
+| Plans, code, NOTES.md drafts, explanations | Runs commands (`npm install`, `wrangler dev`, `login`, `deploy`, `secret put`) |
+| Diagnoses errors and gives the next command | Signs in to Cloudflare, Neon, claude.ai and ChatGPT and changes their settings |
+| Never commits or pushes | Commits, tags and pushes in GitHub Desktop |
 
-## Har step mein kya banega
+## Scope of each step
 
-| Step | Kya banega | Khaas baat |
+| Step | Deliverable | Key point |
 | --- | --- | --- |
-| 01 Hello World | Cloudflare Worker par `/mcp`, `greet` tool | Stateless server, Inspector se test |
-| 02 Tool design | Notes tools (list, get, create, delete), Workers KV | Achhi descriptions, annotations, saaf errors |
-| 03 Resources aur prompts | Notes `note://{id}` resource, ek prompt | Tool vs resource vs prompt ka farq |
-| 04 Auth | Better Auth + D1 se sign-in, har user ke apne notes | Milestone: defence video (5 min) |
-| 05 Neon | Postgres tables, 1NF/2NF/3NF, read-only tools | Neon branch main khud banaungi |
-| 06 Neon production | Hyperdrive, write tool, row-level security | Ek company doosri ka data na dekh sake |
+| 01 Hello World | Cloudflare Worker serving `/mcp` with `greet` and `get_time` tools | Stateless server, tested with the MCP Inspector |
+| 02 Tool design | Notes tools (list, get, create, delete) backed by Workers KV | Clear descriptions, annotations, recoverable errors |
+| 03 Resources and prompts | Notes exposed as `note://{id}` resources, plus one prompt | When to use a tool, a resource or a prompt |
+| 04 Authorization | Sign-in with Better Auth and D1; notes scoped per user | Milestone: five-minute defence video |
+| 05 Relational databases | Neon Postgres schema in 1NF, 2NF and 3NF with read-only tools | I create the Neon branches myself |
+| 06 Neon production | Hyperdrive, a write tool, row-level security | One company can never see another company's data |
 
-## Submit se pehle (11 Dec)
+## Pre-submission checklist (11 Dec)
 
-- [ ] Har mukammal step: code, `claude.png`, `chatgpt.png`, NOTES.md (URL upar, reflection neeche), tag
-- [ ] Koi secret commit nahi hua (`.dev.vars` git mein nahi)
-- [ ] Step 04 ki defence video ka link Step 04 NOTES.md mein
-- [ ] Form: fork URL, aakhri step number, us step ka live `/mcp` URL, defence video link
+- [ ] Every completed step has its code, `claude.png`, `chatgpt.png`, `NOTES.md` (live URL at the top, reflection at the end) and tag
+- [ ] No secrets committed (`.dev.vars` is git-ignored)
+- [ ] Step 04 defence video linked in Step 04 `NOTES.md`
+- [ ] Form completed: fork URL, last completed step, that step's live `/mcp` URL, defence video link
