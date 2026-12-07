@@ -8,18 +8,18 @@
 
 ## Schedule
 
+Revised on Monday, 7 December: no work happened on 5 and 6 December, so the remaining steps were re-planned.
+
 | Date | Work | Definition of done |
 | --- | --- | --- |
-| Fri 4 Dec | Step 00 committed, tagged and pushed; Step 01 built and deployed | `step-00-done` on GitHub; Step 01 live |
-| Sat 5 Dec | Step 01 client testing and submission items; Step 02 | `step-01-done`, `step-02-done` |
-| Sun 6 Dec | Step 03: resources and prompts | `step-03-done` |
-| Mon 7 Dec | Step 04: authorization (Cloudflare D1 + Better Auth) | Sign-in works locally |
-| Tue 8 Dec | Step 04: deploy, screenshots, project defence video | `step-04-done` |
-| Wed 9 Dec | Step 05: relational databases on Neon (normal forms) | `step-05-done` |
-| Thu 10 Dec | Step 06: Hyperdrive, write tools, row-level security | `step-06-done` |
-| Thu 11 Dec | Final review and form submission | Form submitted |
+| Fri 4 Dec | Step 00 and Step 01 | Done: `step-00-done`, `step-01-done` |
+| Mon 7 Dec | Step 02: tool design (Workers KV) | `step-02-done` |
+| Tue 8 Dec | Step 03: resources and prompts; start Step 04 | `step-03-done` |
+| Wed 9 Dec | Step 04: authorization (D1 + Better Auth), deploy, defence video | `step-04-done` |
+| Thu 10 Dec | Step 05: relational databases on Neon | `step-05-done` |
+| Fri 11 Dec | Step 06 if time allows; final review and form submission | Form submitted |
 
-If the schedule slips, Step 06 is the first step to drop. A strong partial submission can still be selected.
+If time runs short, Step 06 is dropped and Steps 00 to 05 are submitted. A strong partial submission can still be selected.
 
 ## Workflow for every step
 

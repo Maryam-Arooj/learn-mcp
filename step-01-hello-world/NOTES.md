@@ -13,7 +13,7 @@
 - [x] Concurrency test passes (`npm test`)
 - [x] Live URL at the top of this file
 - [x] Reflection lines written
-- [ ] Tagged `step-01-done` and pushed
+- [x] Tagged `step-01-done` and pushed
 
 ## What I built
 
