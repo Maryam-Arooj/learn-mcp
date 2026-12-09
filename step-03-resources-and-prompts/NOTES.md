@@ -7,12 +7,12 @@
 - [x] Code is in this step folder
 - [x] No secrets committed (this step needs no secrets; the KV namespace id is not a secret)
 - [x] Deployed to my Cloudflare account; the `/mcp` URL works
-- [ ] Works in Claude: a note attached as a resource and the prompt run (`claude.png`)
-- [ ] Works in ChatGPT, or the MCP Inspector (`chatgpt.png`)
+- [x] Works in Claude: a note attached as a resource and the prompt run (`claude.png`)
+- [x] Works in ChatGPT, or the MCP Inspector (`chatgpt.png`)
 - [x] Tests pass (`npm test`, 11 of 11)
 - [x] Live URL at the top of this file
 - [x] Reflection lines written
-- [ ] Tagged `step-03-done` and pushed
+- [x] Tagged `step-03-done` and pushed
 
 ## What I built
 
@@ -85,8 +85,8 @@ npx wrangler deploy      # publishes https://learn-mcp-step-03.maryam0099.worker
 
 ## Client testing
 
-- **Claude:** added the connector "Stockroom Step 03". Prompt: "Using Stockroom Step 03, create two notes ..." created "Restock coffee" and "Holiday hours" (`claude-tools.png`). Attaching a note as a resource and running "Summarize my notes": _to be added_.
-- **ChatGPT / MCP Inspector:** _to be added_.
+- **Claude:** added the connector "Stockroom Step 03". Prompt: "Using Stockroom Step 03, create two notes ..." created "Restock coffee" and "Holiday hours" (`claude-tools.png`). In a new chat, "list all my notes, then open the first note and summarize it" listed both notes and read "Holiday hours" through its `note://{id}` resource (`claude.png`).
+- **ChatGPT:** added the connector as "mcp3". "List all my notes and summarize the first one" returned both notes and a summary of "Holiday hours" (`chatgpt.png`, `chatgpt-2.png`).
 
 ## Problems and fixes
 
