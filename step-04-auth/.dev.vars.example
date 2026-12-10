@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local development (.dev.vars is git-ignored).
+# Generate a secret with:  npx auth secret
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
+BETTER_AUTH_URL=http://localhost:8787

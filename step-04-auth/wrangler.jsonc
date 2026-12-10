@@ -1,0 +1,35 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-04",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-09",
+	// Better Auth uses AsyncLocalStorage and node:crypto helpers.
+	"compatibility_flags": ["nodejs_compat"],
+	// Some packages import "zod/v4" and others "zod". Without this alias the bundle gets
+	// two copies of Zod and the Worker stops at startup with "ZodLazy is not a constructor".
+	// zod 4 is the same library under both names, so we point both at one copy.
+	"alias": {
+		"zod/v4": "zod"
+	},
+	// The public base URL of this Worker. Better Auth uses it as the token issuer, and
+	// <BETTER_AUTH_URL>/mcp is the resource every access token is bound to.
+	// Locally, .dev.vars overrides it with http://localhost:8787.
+	// The secret BETTER_AUTH_SECRET is NOT here: wrangler secret put / .dev.vars.
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-04.maryam0099.workers.dev"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "a66ad8e5060043599b284897b6e2291a"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "e6f166de-184f-4252-8854-aeac39477896",
+			"migrations_dir": "migrations"
+		}
+	]
+}
