@@ -17,6 +17,7 @@ type Meta = { title: string; createdAt: string };
 export type Owner = { orgId: string; userId: string };
 
 // The key prefix for one owner's notes. Every read, write and list goes through it.
+// [1] The owner's name on every note's key: company + user, like a name on a locker.
 export function ownerPrefix(owner: Owner): string {
   return `org:${owner.orgId}:user:${owner.userId}:note:`;
 }
@@ -24,6 +25,7 @@ export function ownerPrefix(owner: Owner): string {
 export async function createNote(kv: KVNamespace, owner: Owner, title: string, body: string): Promise<Note> {
   const note: Note = { id: crypto.randomUUID(), title, body, createdAt: new Date().toISOString() };
   const meta: Meta = { title: note.title, createdAt: note.createdAt };
+  // [2] Save the note under the owner's key, so it belongs to this user in this company only.
   await kv.put(ownerPrefix(owner) + note.id, JSON.stringify(note), { metadata: meta });
   return note;
 }
@@ -46,6 +48,7 @@ export async function listNotes(
   cursor?: string,
 ): Promise<{ notes: NoteSummary[]; nextCursor: string | null }> {
   const prefix = ownerPrefix(owner);
+  // [3] List only keys that start with the owner's name: other users' notes are never read.
   const page = await kv.list<Meta>({ prefix, limit, cursor });
   const notes = page.keys.map((k) => ({
     id: k.name.slice(prefix.length),

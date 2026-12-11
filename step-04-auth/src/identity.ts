@@ -21,20 +21,26 @@ export type Identity = {
 };
 
 export async function resolveIdentity(db: D1Database, claims: TokenClaims): Promise<Identity | null> {
+  // [1] Who is calling: the user id written inside the verified token ("sub").
   const userId = typeof claims.sub === "string" ? claims.sub : "";
+  // [2] Which company: the company id written inside the token ("org_id"), never from a tool input.
   const orgId = typeof claims[ORG_CLAIM] === "string" ? (claims[ORG_CLAIM] as string) : "";
   const clientId = typeof claims.azp === "string" ? claims.azp : "";
+  // [3] No user or no company in the token: refuse.
   if (!userId || !orgId) return null;
 
+  // [4] Check the members table on EVERY request: is this user still in this company, and what is their role?
   const row = await db
     .prepare(`SELECT role FROM member WHERE organizationId = ? AND userId = ? LIMIT 1`)
     .bind(orgId, userId)
     .first<{ role: string }>();
-  if (!row) return null; // no longer a member of that company
+  // [5] Not in the members table any more (removed from the company): refuse.
+  if (!row) return null;
 
   // Better Auth stores several roles as "admin,member". Anyone with owner or admin is an admin.
   const roles = row.role.split(",").map((r) => r.trim());
   const role: Role = roles.includes("admin") || roles.includes("owner") ? "admin" : "member";
+  // [6] The identity every tool uses: this user, in this company, with this role.
   return { userId, orgId, role, clientId };
 }
 

@@ -2,7 +2,7 @@
 
 **Live MCP URL:** https://learn-mcp-step-04.maryam0099.workers.dev/mcp
 
-**Defence video:** _link to be added_
+**Defence video:** https://drive.google.com/file/d/1glDcFZ0el8th9sJd6TTc2FlmX5VLA-Jx/view?usp=sharing
 
 ## Checklist
 
@@ -12,10 +12,10 @@
 - [x] Works in claude.ai (claude.png)
 - [x] Works in ChatGPT (chatgpt.png, chatgpt-2.png)
 - [x] Live URL at top of this file
-- [ ] Reflection lines written
+- [x] Reflection lines written
 - [ ] Tagged and pushed
 - [x] Sign-in works, each user sees only own notes
-- [ ] Defence video recorded, link added here
+- [x] Defence video recorded, link added here
 
 ## What I built
 
@@ -63,6 +63,6 @@ Tested live with two accounts: the Claude user created "Step 4 test"; the ChatGP
 
 ## Reflection
 
-- **What I learned:** 
-- **What was hard and how I got past it:** 
-- **What I'll learn next:** 
+- **What I learned:** Before this step anyone with the link could use my server and see everyone's notes. Now a person must sign in, the token says who they are and which company they belong to, and each note is saved under its owner's key, so one person can't see another person's data. I tested it with two different emails: one account had 1 note, the other had 0.
+- **What was hard and how I got past it:** ChatGPT said "The MCP server denied access" because I had chosen "No authentication". Choosing OAuth brought up my login page and it worked. Understanding the code was also hard at first; thinking of it as a building (a guard checks the entry card, and every locker has its owner's name) made it clear.
+- **What I'll learn next:** How to keep business data in a real relational database (Neon Postgres) and design its tables properly, which is step 5.

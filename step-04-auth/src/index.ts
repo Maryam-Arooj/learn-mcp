@@ -47,7 +47,9 @@ function identityFrom(ctx: McpRequestContext): Identity {
 // Factory: a brand-new MCP server for every request (stateless), built for one caller.
 // Notes live in the NOTES KV namespace, never in the Worker's memory.
 function buildServer(ctx: McpRequestContext): McpServer {
+  // [1] The caller's identity, already checked from the token (see identity.ts).
   const identity = identityFrom(ctx);
+  // [2] The owner of every note this request touches: this user in this company.
   const owner: Owner = { orgId: identity.orgId, userId: identity.userId };
   const server = new McpServer({ name: "learn-mcp-step-04", version: "1.0.0" });
   const kv = env.NOTES;
@@ -105,6 +107,7 @@ function buildServer(ctx: McpRequestContext): McpServer {
     },
   );
 
+  // [3] create_note: the model sends only a title and a body. There is no user or company field.
   server.registerTool(
     "create_note",
     {
@@ -120,6 +123,7 @@ function buildServer(ctx: McpRequestContext): McpServer {
       annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
     },
     async ({ title, body }) => {
+      // [4] Save the note for the owner from the token, never for anyone the model names.
       const note = await createNote(kv, owner, title, body);
       // The list of note resources changed: tell clients listening for changes.
       handler.notify.resourcesChanged();
@@ -172,6 +176,7 @@ function buildServer(ctx: McpRequestContext): McpServer {
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
     async () => {
+      // [5] Admin-only tool: the role from the members table is checked on every call.
       if (identity.role !== "admin") {
         return toolError(
           "403 Forbidden: only company admins can list the company's members. Your role is member. Ask an admin of your company if you need this.",
@@ -297,7 +302,9 @@ function protectedMcp(request: Request): Promise<Response> {
   const auth = getAuth();
   const guarded = requireMcpAuth(
     auth,
+    // [6] requireMcpAuth has checked the token (signature, expiry, made for /mcp). No token: 401.
     async (req, claims) => {
+      // [7] Turn the token into an identity (identity.ts), checking membership in D1.
       const identity = await resolveIdentity(env.AUTH_DB, claims as TokenClaims);
       if (!identity) {
         // A valid token, but the user is no longer in the company they connected as.

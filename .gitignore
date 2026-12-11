@@ -17,3 +17,6 @@ coverage/
 
 # OS and editor clutter
 .DS_Store
+
+# Videos stay on this computer (upload them to YouTube instead)
+*.mp4
