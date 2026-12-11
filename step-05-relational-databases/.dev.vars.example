@@ -1,0 +1,13 @@
+# Copy this file to .dev.vars for local development (.dev.vars is git-ignored).
+# Never commit .dev.vars and never paste these values into a chat.
+
+# Sign-in. Generate a secret with:  npx auth secret
+BETTER_AUTH_SECRET=replace-with-a-long-random-secret
+BETTER_AUTH_URL=http://localhost:8787
+
+# Neon connection strings (Neon console > your branch > Connect > copy the connection string).
+# DATABASE_URL: the step-05-dev branch. Used by npm run dev, npm test and npm run db:migrate.
+DATABASE_URL=postgresql://user:password@ep-example-dev.ap-southeast-1.aws.neon.tech/neondb?sslmode=require
+# NEON_STEP05_URL: the step-05 branch the deployed Worker uses. Used only by the scripts:
+# npm run db:migrate -- --prod, npm run db:seed -- <orgId> --prod and npm run secret:database-url.
+NEON_STEP05_URL=postgresql://user:password@ep-example-step05.ap-southeast-1.aws.neon.tech/neondb?sslmode=require

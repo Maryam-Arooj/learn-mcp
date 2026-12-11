@@ -1,0 +1,29 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-05",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-10",
+	// Better Auth uses AsyncLocalStorage; pg opens TCP sockets to Neon through node:net.
+	"compatibility_flags": ["nodejs_compat"],
+	// Some packages import "zod/v4" and others "zod". Without this alias the bundle gets
+	// two copies of Zod and the Worker stops at startup with "ZodLazy is not a constructor".
+	"alias": {
+		"zod/v4": "zod"
+	},
+	// The public base URL of this Worker. <BETTER_AUTH_URL>/mcp is the resource every
+	// access token is bound to. Locally, .dev.vars overrides it with http://localhost:8787.
+	// Secrets are NOT here: BETTER_AUTH_SECRET and DATABASE_URL (the Neon step-05 branch)
+	// are set with wrangler secret put, and locally read from .dev.vars.
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-05.maryam0099.workers.dev"
+	},
+	// Sign-in data (users, sessions, companies, members) stays in D1.
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-05-auth",
+			"database_id": "f635f640-21df-4fc2-8dff-030e31a82c77",
+			"migrations_dir": "migrations"
+		}
+	]
+}

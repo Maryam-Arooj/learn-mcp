@@ -20,3 +20,4 @@ coverage/
 
 # Videos stay on this computer (upload them to YouTube instead)
 *.mp4
+test-log.txt
